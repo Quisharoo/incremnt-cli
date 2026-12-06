@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "approvedTerms": [
+    "Training",
+    "Progress",
+    "Recovery",
+    "Muscles",
+    "Patterns",
+    "Strength",
+    "Plan",
+    "Driver",
+    "Workout",
+    "Rest",
+    "Effort"
+  ],
+  "bannedPublicPhrases": [
+    {
+      "term": "muscle work",
+      "replacement": "muscles trained",
+      "rationale": "Avoid internal score wording for muscle group training."
+    },
+    {
+      "term": "muscle coverage",
+      "replacement": "muscles trained",
+      "rationale": "Coverage is a score-engine concept, not user-facing coaching language."
+    },
+    {
+      "term": "scored workouts",
+      "replacement": "workouts",
+      "rationale": "Users log workouts; scoring eligibility is internal."
+    },
+    {
+      "term": "strength work",
+      "replacement": "training",
+      "rationale": "Use broad training language unless a strength-specific set is being described."
+    },
+    {
+      "term": "health signals",
+      "replacement": "sleep, heart rate, HRV, soreness, and recent training",
+      "rationale": "Name the concrete recovery inputs instead of an analytics abstraction."
+    },
+    {
+      "term": "training signal",
+      "replacement": "recent training",
+      "rationale": "Signal is an internal data-quality term."
+    },
+    {
+      "term": "readiness signal",
+      "replacement": "recovery data",
+      "rationale": "Signal is an internal data-quality term."
+    },
+    {
+      "term": "observation window",
+      "replacement": "recent period",
+      "rationale": "Observation window is an implementation detail."
+    },
+    {
+      "term": "weighted drag",
+      "replacement": "main limiter",
+      "rationale": "Weighted scoring math should not leak to users."
+    },
+    {
+      "term": "weighted points",
+      "replacement": "points",
+      "rationale": "Weighted scoring math should not leak to users."
+    }
+  ],
+  "bannedPublicWords": [
+    {
+      "term": "stimulus",
+      "replacement": "training",
+      "rationale": "Stimulus is score-engine vocabulary."
+    },
+    {
+      "term": "coverage",
+      "replacement": "muscles trained",
+      "rationale": "Coverage is score-engine vocabulary."
+    },
+    {
+      "term": "adherence",
+      "replacement": "following the plan",
+      "rationale": "Adherence sounds clinical and dashboard-like."
+    },
+    {
+      "term": "component",
+      "replacement": "driver",
+      "rationale": "Component is implementation structure; Driver is approved public language."
+    },
+    {
+      "term": "signal",
+      "replacement": "data",
+      "rationale": "Signal is internal analytics language."
+    }
+  ],
+  "notes": [
+    "Internal enum, schema, database, and fixture terms may keep existing names when they are not user-facing.",
+    "Driver is approved as the public word for why a score or recommendation moved."
+  ]
+}
