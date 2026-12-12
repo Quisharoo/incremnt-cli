@@ -4,6 +4,12 @@ Official command-line tool and MCP server for querying your [INCREMNT](https://w
 
 Requires the [incremnt iOS app](https://www.incremnt.app/) — all workout data originates there.
 
+## Try a local check
+
+With Node 22 or 24, run `npm ci` and `npm test` from the checkout. The tests use temporary configuration and synthetic sessions. No sign-in or workout history is needed.
+
+`node --test test/session-date.test.js` checks an easy mistake to miss. A Sunday workout recorded as a date must still say Sunday in Los Angeles, even though a timestamp near midnight UTC can fall on Saturday there.
+
 ## Setup
 
 ```bash

@@ -8,7 +8,9 @@ const shortDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 // --- Shared helpers ---
 
 function parseDate(dateString) {
-  const date = new Date(dateString);
+  // A workout day has no UTC offset. Only timestamps should follow the viewer's time zone.
+  const day = typeof dateString === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(dateString);
+  const date = new Date(day ? dateString + 'T00:00:00' : dateString);
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
