@@ -1,4 +1,7 @@
-// Generated from shared/training-volume-policy.json by scripts/generate-training-volume-policy.mjs. Do not edit manually.
+// Generated in the private INCREMNT app repository from shared/training-volume-policy.json
+// by scripts/generate-training-volume-policy.mjs. Do not edit manually: change the source there
+// and copy the output here. This repo cannot regenerate or check it against the source;
+// test/training-volume-policy.test.js pins the values so any change shows up in review.
 export const trainingVolumePolicy = Object.freeze({
   version: 1,
   muscles: Object.freeze([

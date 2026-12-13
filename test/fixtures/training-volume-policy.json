@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "muscles": [
+    {
+      "key": "chest",
+      "displayName": "Chest",
+      "aliases": [],
+      "growth": 10,
+      "over": 20
+    },
+    {
+      "key": "back",
+      "displayName": "Back",
+      "aliases": [],
+      "growth": 10,
+      "over": 20
+    },
+    {
+      "key": "lats",
+      "displayName": "Lats",
+      "aliases": [],
+      "growth": 8,
+      "over": 18
+    },
+    {
+      "key": "shoulders",
+      "displayName": "Shoulders",
+      "aliases": [
+        "Delts"
+      ],
+      "growth": 8,
+      "over": 18
+    },
+    {
+      "key": "quads",
+      "displayName": "Quads",
+      "aliases": [],
+      "growth": 10,
+      "over": 20
+    },
+    {
+      "key": "hamstrings",
+      "displayName": "Hamstrings",
+      "aliases": [],
+      "growth": 8,
+      "over": 18
+    },
+    {
+      "key": "glutes",
+      "displayName": "Glutes",
+      "aliases": [],
+      "growth": 8,
+      "over": 18
+    },
+    {
+      "key": "calves",
+      "displayName": "Calves",
+      "aliases": [],
+      "growth": 6,
+      "over": 14
+    },
+    {
+      "key": "biceps",
+      "displayName": "Biceps",
+      "aliases": [],
+      "growth": 6,
+      "over": 16
+    },
+    {
+      "key": "triceps",
+      "displayName": "Triceps",
+      "aliases": [],
+      "growth": 6,
+      "over": 16
+    },
+    {
+      "key": "abs",
+      "displayName": "Abs",
+      "aliases": [
+        "Core"
+      ],
+      "growth": 6,
+      "over": 14
+    },
+    {
+      "key": "traps",
+      "displayName": "Traps",
+      "aliases": [],
+      "growth": 6,
+      "over": 14
+    },
+    {
+      "key": "forearms",
+      "displayName": "Forearms",
+      "aliases": [],
+      "growth": 6,
+      "over": 14
+    }
+  ],
+  "aggregates": {
+    "pull": [
+      "back",
+      "lats"
+    ]
+  },
+  "generatedGoalFloors": {
+    "strength": [
+      {
+        "label": "Chest",
+        "muscles": [
+          "chest"
+        ],
+        "sets": 4,
+        "setsWhenDaysAtMost2": 3
+      },
+      {
+        "label": "Pull",
+        "muscles": [
+          "pull"
+        ],
+        "sets": 6,
+        "setsWhenDaysAtMost2": 4
+      },
+      {
+        "label": "Quads",
+        "muscles": [
+          "quads"
+        ],
+        "sets": 4,
+        "setsWhenDaysAtMost2": 3
+      },
+      {
+        "label": "Hamstrings",
+        "muscles": [
+          "hamstrings"
+        ],
+        "sets": 3
+      }
+    ],
+    "hypertrophy": [
+      {
+        "label": "Chest",
+        "muscles": [
+          "chest"
+        ],
+        "source": "growth"
+      },
+      {
+        "label": "Pull",
+        "muscles": [
+          "pull"
+        ],
+        "source": "growth:back"
+      },
+      {
+        "label": "Quads",
+        "muscles": [
+          "quads"
+        ],
+        "source": "growth"
+      },
+      {
+        "label": "Hamstrings",
+        "muscles": [
+          "hamstrings"
+        ],
+        "source": "growth"
+      },
+      {
+        "label": "Delts",
+        "muscles": [
+          "shoulders"
+        ],
+        "source": "growth"
+      },
+      {
+        "label": "Abs",
+        "muscles": [
+          "abs"
+        ],
+        "source": "growth"
+      }
+    ],
+    "generalFitness": [
+      {
+        "label": "Chest",
+        "muscles": [
+          "chest"
+        ],
+        "sets": 3
+      },
+      {
+        "label": "Pull",
+        "muscles": [
+          "pull"
+        ],
+        "sets": 3
+      },
+      {
+        "label": "Quads",
+        "muscles": [
+          "quads"
+        ],
+        "sets": 3
+      },
+      {
+        "label": "Hamstrings",
+        "muscles": [
+          "hamstrings"
+        ],
+        "sets": 3
+      },
+      {
+        "label": "Abs",
+        "muscles": [
+          "abs"
+        ],
+        "sets": 2
+      }
+    ]
+  }
+}

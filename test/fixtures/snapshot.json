@@ -1,0 +1,30 @@
+{
+  "sessions": [
+    {
+      "id": "s1",
+      "completedAt": "2026-03-02T18:00:00Z",
+      "startedAt": "2026-03-02T17:00:00Z",
+      "exercises": [
+        { "name": "Barbell Bench Press", "muscleGroup": "Chest", "sets": [
+          { "weight": 80, "reps": 5, "isComplete": true },
+          { "weight": 80, "reps": 5, "isComplete": true }
+        ] },
+        { "name": "Incline Dumbbell Press", "muscleGroup": "Chest", "sets": [
+          { "weight": 30, "reps": 10, "isComplete": true }
+        ] }
+      ]
+    },
+    {
+      "id": "s2",
+      "completedAt": "2026-03-05T18:00:00Z",
+      "startedAt": "2026-03-05T17:00:00Z",
+      "exercises": [
+        { "name": "Bench Press", "muscleGroup": "Chest", "sets": [
+          { "weight": 82.5, "reps": 5, "isComplete": true },
+          { "weight": 85, "reps": 3, "isComplete": false }
+        ] }
+      ]
+    }
+  ],
+  "programs": []
+}

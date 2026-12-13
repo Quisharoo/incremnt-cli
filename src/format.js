@@ -1,6 +1,6 @@
 import chalk from 'chalk';
 import { stripVTControlCharacters } from 'node:util';
-import { agentCommandSchema, commandSchema, writeCommandSchema } from './contract.js';
+import { agentCommandSchema, commandSchema, localCommandSchema, writeCommandSchema } from './contract.js';
 
 const shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const shortDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -936,22 +936,13 @@ export function formatHelp(opts = {}) {
     ...writeCommandSchema.map((c) => cmd(c.usage ?? c.command, c.description)),
     '',
     header('AUTH'),
-    cmd('login', 'Sign in (opens browser)'),
-    cmd('login --no-browser', 'Sign in over SSH/Termius/headless'),
-    cmd('login --base-url <url>', 'Sign in to a specific server'),
-    cmd('login --base-url <url> --token <t>', 'Sign in with token'),
-    cmd('login --snapshot <file>', 'Use local snapshot'),
-    cmd('login --session-file <file>', 'Import session file'),
-    cmd('logout', 'Clear session'),
+    ...localCommandSchema.filter((c) => c.section === 'auth').map((c) => cmd(c.usage, c.description)),
     '',
     header('AGENT TOKENS'),
     ...agentCommandSchema.map((c) => cmd(c.usage ?? c.command, c.description)),
     '',
     header('OTHER'),
-    cmd('browse', 'Interactive Ink browser'),
-    cmd('tui', 'Alias for browse'),
-    cmd('status', 'Connection & auth info'),
-    cmd('contract', 'API contract info'),
+    ...localCommandSchema.filter((c) => c.section === 'other').map((c) => cmd(c.usage, c.description)),
     cmd('--json', 'Force JSON output'),
     cmd('--help', 'Show this help'),
     '',

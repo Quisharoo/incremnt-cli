@@ -1,8 +1,6 @@
 import fs from 'node:fs/promises';
-import path from 'node:path';
-import os from 'node:os';
-import { spawn, execFileSync } from 'node:child_process';
-import { accessModel, agentCommandSchema, capabilities, commandSchema, contractVersion, officialCommands, programDraftSchema, proposalSchema, readCommands, subscriptionAccessModel, writeCommands, writeCommandSchema, writePayloadSchemas } from './contract.js';
+import { spawn } from 'node:child_process';
+import { accessModel, agentCommandSchema, capabilities, commandSchema, contractVersion, localCommandSchema, officialCommands, programDraftSchema, proposalSchema, readCommands, subscriptionAccessModel, writeCommands, writeCommandSchema, writePayloadSchemas } from './contract.js';
 import {
   bootstrapSessionFromRemoteBaseUrl,
   bootstrapSessionFromRemoteBaseUrlWithAgentToken,
@@ -24,6 +22,7 @@ import { ValidationError, validateOptions } from './validate.js';
 import { projectFields } from './fields.js';
 import { buildWriteRequest, executeAppAsk } from './remote.js';
 import { resolveConfiguredBaseUrl } from './service-url.js';
+import { installMcpServer } from './mcp-install.js';
 
 const schemaById = new Map([
   ...commandSchema.map((c) => [c.id, c]),
@@ -213,6 +212,7 @@ export async function runCli(argv, stdout, stderr) {
       schema: commandSchema,
       writeSchema: writeCommandSchema,
       agentSchema: agentCommandSchema,
+      localSchema: localCommandSchema,
       accessModel,
       subscriptionAccess: subscriptionAccessModel,
       programDraftSchema,
@@ -239,50 +239,9 @@ export async function runCli(argv, stdout, stderr) {
 
   if (normalizedCommand === 'mcp install') {
     try {
-      const mcpBin = resolveMcpBin();
-      const installed = [];
-
-      // Claude Desktop
-      const desktopPath = claudeDesktopConfigPath();
-      let desktopConfig = {};
-      try {
-        desktopConfig = JSON.parse(await fs.readFile(desktopPath, 'utf8'));
-      } catch { /* file doesn't exist yet */ }
-      desktopConfig.mcpServers = { ...desktopConfig.mcpServers, incremnt: { command: mcpBin } };
-      await fs.mkdir(path.dirname(desktopPath), { recursive: true });
-      await fs.writeFile(desktopPath, JSON.stringify(desktopConfig, null, 2) + '\n');
-      installed.push(`  Claude Desktop: ${desktopPath}`);
-
-      // Claude Code CLI
-      const cliPath = path.join(os.homedir(), '.claude.json');
-      let cliConfig = {};
-      try {
-        cliConfig = JSON.parse(await fs.readFile(cliPath, 'utf8'));
-      } catch { /* file doesn't exist yet */ }
-      cliConfig.mcpServers = { ...cliConfig.mcpServers, incremnt: { type: 'stdio', command: mcpBin } };
-      await fs.writeFile(cliPath, JSON.stringify(cliConfig, null, 2) + '\n');
-      installed.push(`  Claude Code:    ${cliPath}`);
-
-      // Codex CLI
-      const codexPath = path.join(os.homedir(), '.codex', 'config.toml');
-      try {
-        let codexConfig = '';
-        try {
-          codexConfig = await fs.readFile(codexPath, 'utf8');
-        } catch { /* file doesn't exist yet */ }
-        const block = `[mcp_servers.incremnt]\ncommand = "${mcpBin}"\n`;
-        if (!codexConfig.includes('[mcp_servers.incremnt]')) {
-          await fs.mkdir(path.dirname(codexPath), { recursive: true });
-          await fs.writeFile(codexPath, codexConfig + (codexConfig && !codexConfig.endsWith('\n') ? '\n' : '') + block);
-          installed.push(`  Codex CLI:      ${codexPath}`);
-        } else {
-          installed.push(`  Codex CLI:      ${codexPath} (already registered)`);
-        }
-      } catch (error) {
-        installed.push(`  Codex CLI:      skipped (${error.message})`);
-      }
-
-      stdout.write(`Registered incremnt MCP server in:\n${installed.join('\n')}\n\nRestart Claude/Codex for the changes to take effect.\n`);
+      const { server, installed } = await installMcpServer();
+      const commandLine = [server.command, ...(server.args ?? [])].join(' ');
+      stdout.write(`Registered incremnt MCP server (${commandLine}) in:\n${installed.join('\n')}\n\nRestart Claude/Codex for the changes to take effect.\n`);
       return 0;
     } catch (error) {
       stderr.write(`${error.message}\n`);
@@ -792,26 +751,6 @@ function browserCommandForPlatform() {
   }
 
   return null;
-}
-
-function claudeDesktopConfigPath() {
-  if (process.platform === 'darwin') {
-    return path.join(os.homedir(), 'Library', 'Application Support', 'Claude', 'claude_desktop_config.json');
-  }
-  if (process.platform === 'win32') {
-    return path.join(process.env.APPDATA ?? path.join(os.homedir(), 'AppData', 'Roaming'), 'Claude', 'claude_desktop_config.json');
-  }
-  return path.join(os.homedir(), '.config', 'Claude', 'claude_desktop_config.json');
-}
-
-function resolveMcpBin() {
-  try {
-    return execFileSync('which', ['incremnt-mcp'], { encoding: 'utf8' }).trim();
-  } catch {
-    // fall back to sibling binary next to the current incremnt binary
-    const dir = path.dirname(process.argv[1]);
-    return path.join(dir, 'incremnt-mcp');
-  }
 }
 
 function configuredAuthProviders(auth) {
