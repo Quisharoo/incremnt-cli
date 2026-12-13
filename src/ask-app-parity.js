@@ -6,8 +6,9 @@ import { readJsonFile, ValidationError } from './validate.js';
 // in-app Coach turn from the CLI or MCP. Source of truth:
 // StrengthTrackerIOS/StrengthTrackerIOS/AskTransport.swift (makeRequest,
 // AskSSEParser) and AskView.swift (CoachInvocationContext.Surface).
-// test/ask-app-parity.test.js reads those Swift files and fails when iOS sends
-// a capability, body field, surface or stream event that is not listed here.
+// The check that fails when iOS sends a capability, body field, surface or
+// stream event not listed here reads those Swift files, so it runs in the
+// private app repository; this repo has no copy of them.
 
 const onboardingCapabilities = Object.freeze(['program_draft_v2', 'coach_stream_revisions_v1', 'coach_body_weight_import_v1', 'coach_onboarding_script_v1']);
 

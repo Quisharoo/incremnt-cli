@@ -15,7 +15,9 @@ incremnt exercises history --name "Bench Press"
 incremnt browse                # interactive terminal browser
 ```
 
-The package installs two binaries: `incremnt` (the CLI) and `incremnt-mcp` (an MCP server over stdio). Restart your assistant after `mcp install`.
+The package installs two binaries: `incremnt` (the CLI) and `incremnt-mcp` (an MCP server over stdio). Restart your assistant after `mcp install`. Run it again to repair an existing registration.
+
+Under [fnm](https://github.com/Schniz/fnm), `incremnt-mcp` on your PATH is a per-shell path that fnm deletes later, so `mcp install` registers fnm's default alias instead (or the node version your shell uses, if the default alias has no `incremnt`). It writes the `node` next to that bin as the command, because desktop apps do not load fnm's shell setup.
 
 `incremnt --help` lists every command. `incremnt contract` prints the full command and option schema as JSON, and `incremnt status` shows the current mode and sign-in. Output is JSON when stdout is not a terminal; pass `--json` to force it.
 
@@ -76,7 +78,7 @@ Omit `--metrics` for every metric, or the dates for the last 30 days; the window
 
 ## how it works
 
-One schema owns the data commands. `commandSchema` and `writeCommandSchema` in `src/contract.js` drive the CLI parser, option validation, `--help`, the `incremnt contract` JSON and the MCP tool list, so a command added there appears everywhere at once and the CLI and MCP server cannot disagree about it.
+One schema owns the data commands. `commandSchema` and `writeCommandSchema` in `src/contract.js` drive the CLI parser, option validation, `--help`, the `incremnt contract` JSON and the MCP tool list, so a command added there appears everywhere at once and the CLI and MCP server cannot disagree about it. Local commands (`login`, `logout`, `mcp install`, `status`, `contract`, `browse`) are listed once in `localCommandSchema`, which `--help` and `incremnt contract` both read.
 
 Both binaries share one transport (`src/transport.js`) and one session file. It picks a local snapshot when one is given, then an `INCREMNT_AGENT_TOKEN`, then the stored session, refreshing an expired login. Every request to the service goes through `src/service-url.js`, which requires HTTPS and rejects redirects so a token is never sent to another host.
 
@@ -87,7 +89,13 @@ npm ci
 npm test
 ```
 
-The tests run the CLI and the MCP server over stdio against a temporary config directory, so no sign-in or workout history is needed. `test/session-date.test.js` guards a date bug: a workout recorded as a Sunday date must still show as Sunday in Los Angeles.
+The tests use a temporary home and config directory, so no sign-in or workout history is needed and your own session and MCP configs are never touched.
+
+- `test/read-commands.test.js` runs the documented read commands against `test/fixtures/snapshot.json`.
+- `test/mcp-install.test.js` runs `mcp install` from a fake fnm shell and checks the three config files.
+- `test/command-surface.test.js` fails if a command the CLI handles is missing from `--help` or `incremnt contract`.
+- `test/training-volume-policy.test.js` pins `src/training-volume-policy.js`, which is generated in the private INCREMNT app repository. This repo cannot check it against its source, so a regenerated copy that changes values must also update `test/fixtures/training-volume-policy.json`, which makes the change visible in review.
+- `test/session-date.test.js` guards a date bug: a workout recorded as a Sunday date must still show as Sunday in Los Angeles.
 
 ## license
 
