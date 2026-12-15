@@ -1,6 +1,6 @@
-# incremnt
+# incremnt cli
 
-A CLI and MCP server for working with INCREMNT training data.
+Command-line tool and MCP server for reading your INCREMNT strength training data from a terminal or an AI assistant.
 
 ## Use
 
@@ -22,3 +22,7 @@ Run `incremnt --help` for commands and options or `incremnt contract` for the co
 npm ci
 npm test
 ```
+
+## license
+
+MIT, see [LICENSE](LICENSE).
