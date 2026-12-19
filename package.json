@@ -1,6 +1,6 @@
 {
   "name": "incremnt",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "description": "Official command-line companion for INCREMNT, the strength training app for iPhone and Apple Watch",
   "homepage": "https://www.incremnt.app/",
   "license": "MIT",
@@ -9,8 +9,8 @@
     "node": ">=22.0.0"
   },
   "bin": {
-    "incremnt": "./src/index.js",
-    "incremnt-mcp": "./src/mcp.js"
+    "incremnt": "src/index.js",
+    "incremnt-mcp": "src/mcp.js"
   },
   "files": [
     "README.md",
@@ -57,9 +57,9 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Quisharoo/incremnt-cli.git"
+    "url": "git+https://github.com/quisharoo/incremnt-cli.git"
   },
   "bugs": {
-    "url": "https://github.com/Quisharoo/incremnt-cli/issues"
+    "url": "https://github.com/quisharoo/incremnt-cli/issues"
   }
 }
